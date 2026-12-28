@@ -1,0 +1,85 @@
+# Publishes one package. Started by hand only, and signed in by OpenID Connect: no registry password or token is stored.
+# npm: a trusted publisher is set in the settings of an existing package, so its first version is published by hand.
+name: Publish
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Which package
+        required: true
+        type: choice
+        options: [python, node]
+      version:
+        description: The version to publish, exactly as in the source (for example 0.1.0)
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency: { group: publish, cancel-in-progress: false }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - name: Refuse a private repository, another branch, a wrong version or an unfinished change log
+        env:
+          VERSION: ${{ inputs.version }}
+          PRIVATE: ${{ github.event.repository.private }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          [ "$PRIVATE" = "false" ] || fail "The repository is private. Make it public before publishing."
+          [ "$GITHUB_REF" = "refs/heads/main" ] || fail "Publish from main only."
+          grep -qxF "VERSION = \"$VERSION\"" python/src/kohasolutions/_version.py || fail "The Python version is not $VERSION."
+          grep -qxF "export const VERSION = '$VERSION'" node/src/version.ts || fail "The Node.js version is not $VERSION."
+          [ "$(jq -r .version node/package.json)" = "$VERSION" ] || fail "node/package.json is not $VERSION."
+          for f in CHANGELOG.md python/CHANGELOG.md node/CHANGELOG.md; do
+            grep -qF "## $VERSION" "$f" || fail "$f has no entry for $VERSION."
+            if grep -F "## $VERSION" "$f" | grep -qi "not released"; then fail "$f still says $VERSION is not released."; fi
+          done
+
+  build-python:
+    needs: check
+    if: inputs.package == 'python'
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: python } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with: { python-version: '3.12' }
+      - run: pip install -e '.[dev]' build twine
+      - run: ruff check . && mypy && pytest
+      - run: python -m build && twine check --strict dist/*
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with: { name: python-dist, path: python/dist/, if-no-files-found: error }
+
+  # Apart from the build, so that no build tool runs in the job that may publish.
+  publish-python:
+    needs: build-python
+    runs-on: ubuntu-latest
+    environment: { name: pypi, url: 'https://pypi.org/project/kohasolutions/' }
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with: { name: python-dist, path: dist }
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  publish-node:
+    needs: check
+    if: inputs.package == 'node'
+    runs-on: ubuntu-latest
+    environment: { name: npm, url: 'https://www.npmjs.com/package/kohasolutions' }
+    permissions:
+      contents: read
+      id-token: write
+    defaults: { run: { working-directory: node } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with: { node-version: '24', registry-url: 'https://registry.npmjs.org' }
+      - run: npm install
+      - run: npm test
+      - run: npm publish --access public

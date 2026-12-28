@@ -1,5 +1,5 @@
 {
-  "about": "Answers both SDK test suites read, so the two behave alike (plan306).",
+  "about": "Answers both SDK test suites read, so the two behave alike.",
   "patron": {
     "patron_id": 41,
     "koha_borrowernumber": null,

@@ -4,6 +4,7 @@
   "description": "Official Node.js SDK for the Koha Cloud REST API: patrons, loans, holds, catalogue and webhooks.",
   "keywords": ["koha", "library", "ils", "opac", "sdk", "api", "patrons", "marc"],
   "homepage": "https://kohasolutions.com/developers",
+  "repository": { "type": "git", "url": "git+https://github.com/kohasolutions/koha-cloud-sdk.git", "directory": "node" },
   "license": "MIT",
   "author": "Koha Solutions",
   "type": "module",

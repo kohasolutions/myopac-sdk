@@ -23,6 +23,7 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://kohasolutions.com/developers"
+Source = "https://github.com/kohasolutions/koha-cloud-sdk"
 
 [project.optional-dependencies]
 dev = ["mypy>=1.11", "pyright>=1.1.380", "pytest>=8", "ruff>=0.8"]
