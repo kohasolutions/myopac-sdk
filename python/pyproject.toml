@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kohasolutions"
+description = "Official Python SDK for the Koha Cloud REST API: patrons, loans, holds, catalogue and webhooks."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Koha Solutions" }]
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1"]
+dynamic = ["version"]
+keywords = ["koha", "library", "ils", "opac", "sdk", "api", "patrons", "marc"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://kohasolutions.com/developers"
+
+[project.optional-dependencies]
+dev = ["mypy>=1.11", "pyright>=1.1.380", "pytest>=8", "ruff>=0.8"]
+
+[tool.hatch.version]
+path = "src/kohasolutions/_version.py"
+pattern = 'VERSION = "(?P<version>[^"]+)"'
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN", "RUF"]
+ignore = ["ANN401"]
+
+[tool.ruff.lint.per-file-ignores]
+# Written by scripts/sdk/generate.mjs; its texts come from the API description.
+"src/kohasolutions/_resources.py" = ["E501"]
+
+[tool.ruff.format]
+# Written by scripts/sdk/generate.mjs.
+exclude = ["src/kohasolutions/models.py", "src/kohasolutions/_resources.py"]
+
+[tool.mypy]
+strict = true
+files = ["src", "tests"]
+
+[tool.pyright]
+include = ["src"]
+typeCheckingMode = "standard"

@@ -1,0 +1,5692 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Koha Cloud REST API v1",
+    "version": "1.1.0",
+    "description": "Koha-shaped and read-only. Every credential names exactly one library. New fields may be added to an answer at any time; none is renamed or removed within v1."
+  },
+  "servers": [
+    {
+      "url": "https://library.example.org"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Library": {
+        "type": "object",
+        "properties": {
+          "library_id": {
+            "type": "string",
+            "description": "Branch code. Every \"library_id\" in this API is one."
+          },
+          "name": {
+            "type": "string"
+          },
+          "city": {
+            "nullable": true,
+            "type": "string"
+          },
+          "state": {
+            "nullable": true,
+            "type": "string"
+          },
+          "postal_code": {
+            "nullable": true,
+            "type": "string"
+          },
+          "country": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phone": {
+            "nullable": true,
+            "type": "string"
+          },
+          "fax": {
+            "nullable": true,
+            "type": "string"
+          },
+          "email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "illemail": {
+            "nullable": true,
+            "type": "string"
+          },
+          "reply_to_email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "return_path_email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "opac_info": {
+            "nullable": true,
+            "type": "string"
+          },
+          "geolocation": {
+            "nullable": true,
+            "type": "string"
+          },
+          "ip": {
+            "nullable": true,
+            "type": "string"
+          },
+          "marc_org_code": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pickup_location": {
+            "type": "boolean"
+          },
+          "public": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "APPROVED",
+              "REJECTED",
+              "DEACTIVATED"
+            ]
+          }
+        },
+        "required": [
+          "library_id",
+          "name",
+          "city",
+          "state",
+          "postal_code",
+          "country",
+          "phone",
+          "fax",
+          "email",
+          "illemail",
+          "reply_to_email",
+          "return_path_email",
+          "url",
+          "opac_info",
+          "geolocation",
+          "ip",
+          "marc_org_code",
+          "pickup_location",
+          "public",
+          "status"
+        ]
+      },
+      "ItemType": {
+        "type": "object",
+        "properties": {
+          "item_type_id": {
+            "type": "string"
+          },
+          "parent_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "not_for_loan_status": {
+            "type": "integer"
+          },
+          "image_url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "summary": {
+            "nullable": true,
+            "type": "string"
+          },
+          "checkin_message": {
+            "nullable": true,
+            "type": "string"
+          },
+          "checkin_message_type": {
+            "type": "string",
+            "enum": [
+              "message",
+              "alert"
+            ]
+          },
+          "sip_media_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "hide_in_opac": {
+            "type": "boolean"
+          },
+          "search_category": {
+            "nullable": true,
+            "type": "string"
+          },
+          "automatic_checkin": {
+            "type": "boolean"
+          },
+          "default_replacement_cost": {
+            "nullable": true,
+            "type": "number"
+          },
+          "bookable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "item_type_id",
+          "parent_type",
+          "description",
+          "not_for_loan_status",
+          "image_url",
+          "summary",
+          "checkin_message",
+          "checkin_message_type",
+          "sip_media_type",
+          "hide_in_opac",
+          "search_category",
+          "automatic_checkin",
+          "default_replacement_cost",
+          "bookable"
+        ]
+      },
+      "PatronCategory": {
+        "type": "object",
+        "properties": {
+          "patron_category_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "category_type": {
+            "type": "string"
+          },
+          "lower_age_limit": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "upper_age_limit": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "dateofbirth_required": {
+            "type": "boolean"
+          },
+          "enrolment_period": {
+            "nullable": true,
+            "description": "Months.",
+            "type": "integer"
+          },
+          "enrolment_period_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "enrolment_fee": {
+            "nullable": true,
+            "type": "number"
+          },
+          "password_expiry": {
+            "nullable": true,
+            "description": "Days.",
+            "type": "integer"
+          },
+          "can_be_guarantor": {
+            "type": "boolean"
+          },
+          "require_guarantor": {
+            "type": "boolean"
+          },
+          "overdue_notice_required": {
+            "type": "boolean"
+          },
+          "hide_lost_items": {
+            "type": "boolean"
+          },
+          "min_password_length": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "require_strong_password": {
+            "type": "boolean"
+          },
+          "exclude_from_local_holds_priority": {
+            "type": "boolean"
+          },
+          "autorenew_checkouts": {
+            "type": "boolean"
+          },
+          "block_expired_patron_opac_actions": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "patron_category_id",
+          "name",
+          "description",
+          "category_type",
+          "lower_age_limit",
+          "upper_age_limit",
+          "dateofbirth_required",
+          "enrolment_period",
+          "enrolment_period_date",
+          "enrolment_fee",
+          "password_expiry",
+          "can_be_guarantor",
+          "require_guarantor",
+          "overdue_notice_required",
+          "hide_lost_items",
+          "min_password_length",
+          "require_strong_password",
+          "exclude_from_local_holds_priority",
+          "autorenew_checkouts",
+          "block_expired_patron_opac_actions"
+        ]
+      },
+      "AuthorisedValue": {
+        "type": "object",
+        "properties": {
+          "authorised_value_id": {
+            "type": "integer"
+          },
+          "category_id": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "description_opac": {
+            "nullable": true,
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "authorised_value_id",
+          "category_id",
+          "value",
+          "description",
+          "description_opac",
+          "sort_order"
+        ]
+      },
+      "Patron": {
+        "type": "object",
+        "properties": {
+          "patron_id": {
+            "type": "integer"
+          },
+          "koha_borrowernumber": {
+            "nullable": true,
+            "description": "The borrowernumber of the Koha this patron was moved from.",
+            "type": "integer"
+          },
+          "external_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "cardnumber": {
+            "nullable": true,
+            "type": "string"
+          },
+          "surname": {
+            "nullable": true,
+            "type": "string"
+          },
+          "firstname": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "other_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "initials": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pronouns": {
+            "nullable": true,
+            "type": "string"
+          },
+          "gender": {
+            "nullable": true,
+            "type": "string"
+          },
+          "userid": {
+            "nullable": true,
+            "type": "string"
+          },
+          "library_id": {
+            "nullable": true,
+            "description": "Code of the home branch.",
+            "type": "string"
+          },
+          "category_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "secondary_email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "altaddress_email": {
+            "nullable": true,
+            "type": "string"
+          },
+          "phone": {
+            "nullable": true,
+            "type": "string"
+          },
+          "mobile": {
+            "nullable": true,
+            "type": "string"
+          },
+          "secondary_phone": {
+            "nullable": true,
+            "type": "string"
+          },
+          "fax": {
+            "nullable": true,
+            "type": "string"
+          },
+          "sms_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "street_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "street_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "address": {
+            "nullable": true,
+            "type": "string"
+          },
+          "city": {
+            "nullable": true,
+            "type": "string"
+          },
+          "state": {
+            "nullable": true,
+            "type": "string"
+          },
+          "postal_code": {
+            "nullable": true,
+            "type": "string"
+          },
+          "country": {
+            "nullable": true,
+            "type": "string"
+          },
+          "date_of_birth": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "date_enrolled": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "expiry_date": {
+            "nullable": true,
+            "description": "Last day the membership is valid; null is no end date.",
+            "type": "string",
+            "format": "date"
+          },
+          "date_renewed": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "restricted": {
+            "type": "boolean",
+            "description": "True while the patron may not borrow."
+          },
+          "debarred_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "debarred_comment": {
+            "nullable": true,
+            "type": "string"
+          },
+          "incorrect_address": {
+            "type": "boolean"
+          },
+          "patron_card_lost": {
+            "type": "boolean"
+          },
+          "anonymized": {
+            "type": "boolean"
+          },
+          "protected": {
+            "type": "boolean"
+          },
+          "guarantor_id": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "relationship_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "lang": {
+            "nullable": true,
+            "type": "string"
+          },
+          "opac_notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "staff_notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "autorenew_checkouts": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "updated_on": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "patron_id",
+          "koha_borrowernumber",
+          "external_id",
+          "cardnumber",
+          "userid",
+          "surname",
+          "firstname",
+          "library_id",
+          "category_id",
+          "expiry_date",
+          "restricted",
+          "active",
+          "updated_on"
+        ],
+        "description": "With only \"patrons:basic\", just the required fields are present."
+      },
+      "Biblio": {
+        "type": "object",
+        "properties": {
+          "biblio_id": {
+            "type": "integer"
+          },
+          "koha_biblionumber": {
+            "nullable": true,
+            "description": "The biblionumber of the Koha this record was moved from.",
+            "type": "integer"
+          },
+          "framework_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "author": {
+            "nullable": true,
+            "type": "string"
+          },
+          "title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "subtitle": {
+            "nullable": true,
+            "type": "string"
+          },
+          "medium": {
+            "nullable": true,
+            "type": "string"
+          },
+          "part_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "part_name": {
+            "nullable": true,
+            "type": "string"
+          },
+          "uniform_title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "serial": {
+            "type": "boolean"
+          },
+          "series_title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "copyright_date": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "abstract": {
+            "nullable": true,
+            "type": "string"
+          },
+          "item_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "isbn": {
+            "nullable": true,
+            "type": "string"
+          },
+          "issn": {
+            "nullable": true,
+            "type": "string"
+          },
+          "ean": {
+            "nullable": true,
+            "type": "string"
+          },
+          "publication_year": {
+            "nullable": true,
+            "type": "string"
+          },
+          "publisher": {
+            "nullable": true,
+            "type": "string"
+          },
+          "publication_place": {
+            "nullable": true,
+            "type": "string"
+          },
+          "edition_statement": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pages": {
+            "nullable": true,
+            "type": "string"
+          },
+          "size": {
+            "nullable": true,
+            "type": "string"
+          },
+          "lccn": {
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          },
+          "language": {
+            "nullable": true,
+            "type": "string"
+          },
+          "collection_title": {
+            "nullable": true,
+            "type": "string"
+          },
+          "opac_suppressed": {
+            "type": "boolean"
+          },
+          "creation_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "biblio_id",
+          "koha_biblionumber",
+          "framework_id",
+          "author",
+          "title",
+          "subtitle",
+          "medium",
+          "part_number",
+          "part_name",
+          "uniform_title",
+          "notes",
+          "serial",
+          "series_title",
+          "copyright_date",
+          "abstract",
+          "item_type",
+          "isbn",
+          "issn",
+          "ean",
+          "publication_year",
+          "publisher",
+          "publication_place",
+          "edition_statement",
+          "pages",
+          "size",
+          "lccn",
+          "url",
+          "language",
+          "collection_title",
+          "opac_suppressed",
+          "creation_date",
+          "timestamp"
+        ]
+      },
+      "Item": {
+        "type": "object",
+        "properties": {
+          "item_id": {
+            "type": "integer"
+          },
+          "koha_itemnumber": {
+            "nullable": true,
+            "description": "The itemnumber of the Koha this copy was moved from.",
+            "type": "integer"
+          },
+          "biblio_id": {
+            "type": "integer"
+          },
+          "external_id": {
+            "nullable": true,
+            "description": "Barcode.",
+            "type": "string"
+          },
+          "callnumber": {
+            "nullable": true,
+            "type": "string"
+          },
+          "home_library_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "holding_library_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "location": {
+            "nullable": true,
+            "type": "string"
+          },
+          "permanent_location": {
+            "nullable": true,
+            "type": "string"
+          },
+          "coded_location_qualifier": {
+            "nullable": true,
+            "type": "string"
+          },
+          "item_type_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "copy_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "inventory_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "not_for_loan_status": {
+            "type": "integer"
+          },
+          "damaged_status": {
+            "type": "integer"
+          },
+          "lost_status": {
+            "type": "integer"
+          },
+          "withdrawn": {
+            "type": "integer"
+          },
+          "restricted_status": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "checked_out_date": {
+            "nullable": true,
+            "description": "Due day while the copy is on loan.",
+            "type": "string",
+            "format": "date"
+          },
+          "acquisition_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "purchase_price": {
+            "nullable": true,
+            "type": "number"
+          },
+          "replacement_price": {
+            "nullable": true,
+            "type": "number"
+          },
+          "replacement_price_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_seen_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_checkout_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "checkouts_count": {
+            "type": "integer"
+          },
+          "renewals_count": {
+            "type": "integer"
+          },
+          "holds_count": {
+            "type": "integer"
+          },
+          "local_use_count": {
+            "type": "integer"
+          },
+          "public_notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "internal_notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "serial_issue_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "materials_notes": {
+            "nullable": true,
+            "type": "string"
+          },
+          "uri": {
+            "nullable": true,
+            "type": "string"
+          },
+          "new_status": {
+            "nullable": true,
+            "type": "string"
+          },
+          "creation_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "item_id",
+          "koha_itemnumber",
+          "biblio_id",
+          "external_id",
+          "callnumber",
+          "home_library_id",
+          "holding_library_id",
+          "location",
+          "permanent_location",
+          "coded_location_qualifier",
+          "item_type_id",
+          "copy_number",
+          "inventory_number",
+          "not_for_loan_status",
+          "damaged_status",
+          "lost_status",
+          "withdrawn",
+          "restricted_status",
+          "checked_out_date",
+          "acquisition_date",
+          "purchase_price",
+          "replacement_price",
+          "replacement_price_date",
+          "last_seen_date",
+          "last_checkout_date",
+          "checkouts_count",
+          "renewals_count",
+          "holds_count",
+          "local_use_count",
+          "public_notes",
+          "internal_notes",
+          "serial_issue_number",
+          "materials_notes",
+          "uri",
+          "new_status",
+          "creation_date",
+          "timestamp"
+        ]
+      },
+      "Checkout": {
+        "type": "object",
+        "properties": {
+          "checkout_id": {
+            "type": "integer"
+          },
+          "patron_id": {
+            "type": "integer"
+          },
+          "item_id": {
+            "type": "integer"
+          },
+          "biblio_id": {
+            "type": "integer"
+          },
+          "library_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "checkin_library_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "checkout_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "due_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checkin_date": {
+            "nullable": true,
+            "description": "Null while the loan is open.",
+            "type": "string",
+            "format": "date-time"
+          },
+          "last_renewed_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "renewals_count": {
+            "type": "integer"
+          },
+          "unseen_renewals": {
+            "type": "integer"
+          },
+          "auto_renew": {
+            "type": "boolean"
+          },
+          "auto_renew_error": {
+            "nullable": true,
+            "type": "string"
+          },
+          "onsite_checkout": {
+            "type": "boolean"
+          },
+          "note": {
+            "nullable": true,
+            "type": "string"
+          },
+          "note_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "checkout_id",
+          "patron_id",
+          "item_id",
+          "biblio_id",
+          "library_id",
+          "checkin_library_id",
+          "checkout_date",
+          "due_date",
+          "checkin_date",
+          "last_renewed_date",
+          "renewals_count",
+          "unseen_renewals",
+          "auto_renew",
+          "auto_renew_error",
+          "onsite_checkout",
+          "note",
+          "note_date"
+        ]
+      },
+      "Hold": {
+        "type": "object",
+        "properties": {
+          "hold_id": {
+            "type": "integer"
+          },
+          "patron_id": {
+            "type": "integer"
+          },
+          "biblio_id": {
+            "type": "integer"
+          },
+          "item_id": {
+            "nullable": true,
+            "description": "Null until a copy is found for it.",
+            "type": "integer"
+          },
+          "item_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "pickup_library_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "waiting",
+              "in_transit",
+              "ready",
+              "fulfilled",
+              "cancelled",
+              "expired"
+            ]
+          },
+          "priority": {
+            "type": "integer"
+          },
+          "non_priority": {
+            "type": "boolean"
+          },
+          "lowest_priority": {
+            "type": "boolean"
+          },
+          "hold_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "waiting_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "expiration_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "cancellation_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "cancellation_reason": {
+            "nullable": true,
+            "type": "string"
+          },
+          "suspended": {
+            "type": "boolean"
+          },
+          "suspended_until": {
+            "nullable": true,
+            "type": "string",
+            "format": "date-time"
+          },
+          "notification_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "reminder_date": {
+            "nullable": true,
+            "type": "string",
+            "format": "date"
+          },
+          "desk_id": {
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "hold_id",
+          "patron_id",
+          "biblio_id",
+          "item_id",
+          "item_type",
+          "pickup_library_id",
+          "status",
+          "priority",
+          "non_priority",
+          "lowest_priority",
+          "hold_date",
+          "waiting_date",
+          "expiration_date",
+          "cancellation_date",
+          "cancellation_reason",
+          "suspended",
+          "suspended_until",
+          "notification_date",
+          "reminder_date",
+          "desk_id"
+        ]
+      },
+      "CirculationRule": {
+        "type": "object",
+        "properties": {
+          "rule_id": {
+            "type": "integer"
+          },
+          "library_id": {
+            "nullable": true,
+            "description": "Null: every branch.",
+            "type": "string"
+          },
+          "patron_category_id": {
+            "nullable": true,
+            "description": "Null: every category.",
+            "type": "string"
+          },
+          "item_type_id": {
+            "nullable": true,
+            "description": "Null: every item type.",
+            "type": "string"
+          },
+          "issuelength": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "lengthunit": {
+            "type": "string",
+            "enum": [
+              "days",
+              "hours"
+            ]
+          },
+          "renewalsallowed": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "renewalperiod": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "maxissueqty": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "fine": {
+            "nullable": true,
+            "type": "number"
+          },
+          "chargeperiod": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "firstremind": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "maxfine": {
+            "nullable": true,
+            "type": "number"
+          },
+          "reservesallowed": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "onshelfholds": {
+            "anyOf": [
+              {
+                "type": "number",
+                "enum": [
+                  0
+                ]
+              },
+              {
+                "type": "number",
+                "enum": [
+                  1
+                ]
+              },
+              {
+                "type": "number",
+                "enum": [
+                  2
+                ]
+              }
+            ],
+            "description": "0 if any copy is unavailable, 1 allowed, 2 if all copies are unavailable."
+          },
+          "auto_renew": {
+            "type": "boolean"
+          },
+          "recalls_allowed": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "recall_due_date_interval": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "onshelfrecalls": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "rule_id",
+          "library_id",
+          "patron_category_id",
+          "item_type_id",
+          "issuelength",
+          "lengthunit",
+          "renewalsallowed",
+          "renewalperiod",
+          "maxissueqty",
+          "fine",
+          "chargeperiod",
+          "firstremind",
+          "maxfine",
+          "reservesallowed",
+          "onshelfholds",
+          "auto_renew",
+          "recalls_allowed",
+          "recall_due_date_interval",
+          "onshelfrecalls"
+        ]
+      },
+      "Account": {
+        "type": "object",
+        "properties": {
+          "balance": {
+            "type": "number",
+            "description": "Charges less credits. Positive: the patron owes. Negative: the library owes the patron."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO 4217 code of the library's currency."
+          },
+          "outstanding_debits": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "account_line_id": {
+                      "type": "integer"
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "description": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "debit_type": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "credit_type": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "description": "Positive for a charge, negative for a credit."
+                    },
+                    "amount_outstanding": {
+                      "type": "number",
+                      "description": "What is left of it. Negative for a credit."
+                    },
+                    "checkout_id": {
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "item_id": {
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "library_id": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "payment_type": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "credit_number": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "status": {
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "account_line_id",
+                    "date",
+                    "description",
+                    "debit_type",
+                    "credit_type",
+                    "amount",
+                    "amount_outstanding",
+                    "checkout_id",
+                    "item_id",
+                    "library_id",
+                    "payment_type",
+                    "credit_number",
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "total",
+              "lines"
+            ]
+          },
+          "outstanding_credits": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "account_line_id": {
+                      "type": "integer"
+                    },
+                    "date": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "description": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "debit_type": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "credit_type": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "number",
+                      "description": "Positive for a charge, negative for a credit."
+                    },
+                    "amount_outstanding": {
+                      "type": "number",
+                      "description": "What is left of it. Negative for a credit."
+                    },
+                    "checkout_id": {
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "item_id": {
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "library_id": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "payment_type": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "credit_number": {
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "status": {
+                      "nullable": true,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "account_line_id",
+                    "date",
+                    "description",
+                    "debit_type",
+                    "credit_type",
+                    "amount",
+                    "amount_outstanding",
+                    "checkout_id",
+                    "item_id",
+                    "library_id",
+                    "payment_type",
+                    "credit_number",
+                    "status"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "total",
+              "lines"
+            ]
+          }
+        },
+        "required": [
+          "balance",
+          "currency",
+          "outstanding_debits",
+          "outstanding_credits"
+        ]
+      },
+      "AccountLine": {
+        "type": "object",
+        "properties": {
+          "account_line_id": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "nullable": true,
+            "type": "string"
+          },
+          "debit_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "credit_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Positive for a charge, negative for a credit."
+          },
+          "amount_outstanding": {
+            "type": "number",
+            "description": "What is left of it. Negative for a credit."
+          },
+          "checkout_id": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "item_id": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "library_id": {
+            "nullable": true,
+            "type": "string"
+          },
+          "payment_type": {
+            "nullable": true,
+            "type": "string"
+          },
+          "credit_number": {
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_line_id",
+          "date",
+          "description",
+          "debit_type",
+          "credit_type",
+          "amount",
+          "amount_outstanding",
+          "checkout_id",
+          "item_id",
+          "library_id",
+          "payment_type",
+          "credit_number",
+          "status"
+        ]
+      },
+      "PasswordValidation": {
+        "type": "object",
+        "properties": {
+          "patron_id": {
+            "type": "integer"
+          },
+          "cardnumber": {
+            "nullable": true,
+            "type": "string"
+          },
+          "userid": {
+            "nullable": true,
+            "type": "string"
+          },
+          "second_factor_enabled": {
+            "type": "boolean",
+            "description": "The patron uses two-step sign-in on the catalogue. Only the password was checked here."
+          }
+        },
+        "required": [
+          "patron_id",
+          "cardnumber",
+          "userid",
+          "second_factor_enabled"
+        ]
+      },
+      "Token": {
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string",
+            "enum": [
+              "Bearer"
+            ]
+          },
+          "expires_in": {
+            "type": "integer",
+            "description": "Seconds."
+          },
+          "scope": {
+            "type": "string",
+            "description": "Separated by spaces."
+          }
+        },
+        "required": [
+          "access_token",
+          "token_type",
+          "expires_in",
+          "scope"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "error_code": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error",
+          "error_code"
+        ]
+      }
+    },
+    "x-scopes": [
+      "patrons:basic",
+      "patrons:read",
+      "patrons:check_password",
+      "accounts:read",
+      "catalog:read",
+      "circulation:read",
+      "admin:read"
+    ]
+  },
+  "paths": {
+    "/api/v1/oauth/token": {
+      "post": {
+        "operationId": "createToken",
+        "summary": "Exchange client credentials for a bearer token",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "grant_type",
+                  "client_id",
+                  "client_secret"
+                ],
+                "properties": {
+                  "grant_type": {
+                    "type": "string",
+                    "enum": [
+                      "client_credentials"
+                    ]
+                  },
+                  "client_id": {
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Bearer token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Token"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "bad_request / unsupported_grant_type",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "invalid_client",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/libraries": {
+      "get": {
+        "operationId": "list_libraries",
+        "summary": "List libraries (branches)",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of library_id, name, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Library"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/libraries/{library_id}": {
+      "get": {
+        "operationId": "get_libraries",
+        "summary": "Get one libraries (branches) record",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "library_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Library"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/item_types": {
+      "get": {
+        "operationId": "list_item_types",
+        "summary": "List item types",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of item_type_id, description, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "item_type_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "description",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ItemType"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/item_types/{item_type_id}": {
+      "get": {
+        "operationId": "get_item_types",
+        "summary": "Get one item types record",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_type_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemType"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/patron_categories": {
+      "get": {
+        "operationId": "list_patron_categories",
+        "summary": "List patron categories",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of patron_category_id, name, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "patron_category_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "category_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PatronCategory"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/patron_categories/{patron_category_id}": {
+      "get": {
+        "operationId": "get_patron_categories",
+        "summary": "Get one patron categories record",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "patron_category_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatronCategory"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authorised_values": {
+      "get": {
+        "operationId": "list_authorised_values",
+        "summary": "List authorised values",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of authorised_value_id, category_id, value, description, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "value",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "description",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuthorisedValue"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/authorised_values/{authorised_value_id}": {
+      "get": {
+        "operationId": "get_authorised_values",
+        "summary": "Get one authorised values record",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "authorised_value_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthorisedValue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/patrons": {
+      "get": {
+        "operationId": "list_patrons",
+        "summary": "List patrons",
+        "security": [
+          {
+            "bearer": [
+              "patrons:read"
+            ]
+          },
+          {
+            "bearer": [
+              "patrons:basic"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of patron_id, cardnumber, surname, firstname, email, date_enrolled, expiry_date, updated_on, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "patron_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "cardnumber",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "surname",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "firstname",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "email",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "userid",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "category_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Changed at or after this instant. Deleted records are not reported."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Patron"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/patrons/{patron_id}": {
+      "get": {
+        "operationId": "get_patrons",
+        "summary": "Get one patrons record",
+        "security": [
+          {
+            "bearer": [
+              "patrons:read"
+            ]
+          },
+          {
+            "bearer": [
+              "patrons:basic"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "patron_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Patron"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/biblios": {
+      "get": {
+        "operationId": "list_biblios",
+        "summary": "List bibliographic records",
+        "security": [
+          {
+            "bearer": [
+              "catalog:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of biblio_id, title, author, publication_year, creation_date, timestamp, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "biblio_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "title",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "author",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "isbn",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "issn",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "item_type",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Changed at or after this instant. Deleted records are not reported."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Biblio"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/biblios/{biblio_id}": {
+      "get": {
+        "operationId": "get_biblios",
+        "summary": "Get one bibliographic records record",
+        "security": [
+          {
+            "bearer": [
+              "catalog:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "biblio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Biblio"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/items": {
+      "get": {
+        "operationId": "list_items",
+        "summary": "List items (copies)",
+        "security": [
+          {
+            "bearer": [
+              "catalog:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of item_id, biblio_id, external_id, callnumber, acquisition_date, timestamp, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "item_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "biblio_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "home_library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "holding_library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "item_type_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Changed at or after this instant. Deleted records are not reported."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Item"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/items/{item_id}": {
+      "get": {
+        "operationId": "get_items",
+        "summary": "Get one items (copies) record",
+        "security": [
+          {
+            "bearer": [
+              "catalog:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Item"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checkouts": {
+      "get": {
+        "operationId": "list_checkouts",
+        "summary": "List checkouts",
+        "security": [
+          {
+            "bearer": [
+              "circulation:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of checkout_id, patron_id, checkout_date, due_date, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "checkout_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "patron_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "checked_in",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "description": "false (as without it): loans still open. true: returned loans."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Checkout"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/checkouts/{checkout_id}": {
+      "get": {
+        "operationId": "get_checkouts",
+        "summary": "Get one checkouts record",
+        "security": [
+          {
+            "bearer": [
+              "circulation:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "checkout_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Checkout"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/holds": {
+      "get": {
+        "operationId": "list_holds",
+        "summary": "List holds",
+        "security": [
+          {
+            "bearer": [
+              "circulation:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of hold_id, hold_date, priority, patron_id, biblio_id, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "hold_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "patron_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "biblio_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "item_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pickup_library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "pending",
+                "waiting",
+                "in_transit",
+                "ready",
+                "fulfilled",
+                "cancelled",
+                "expired"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Hold"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/holds/{hold_id}": {
+      "get": {
+        "operationId": "get_holds",
+        "summary": "Get one holds record",
+        "security": [
+          {
+            "bearer": [
+              "circulation:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "hold_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Hold"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/circulation_rules": {
+      "get": {
+        "operationId": "list_circulation_rules",
+        "summary": "List circulation rules",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of rule_id, patron_category_id, item_type_id, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "rule_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "patron_category_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "item_type_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CirculationRule"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/circulation_rules/{rule_id}": {
+      "get": {
+        "operationId": "get_circulation_rules",
+        "summary": "Get one circulation rules record",
+        "security": [
+          {
+            "bearer": [
+              "admin:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "rule_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The record.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CirculationRule"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/biblios/{biblio_id}/items": {
+      "get": {
+        "operationId": "list_biblios_items",
+        "summary": "List items (copies) of one biblio",
+        "security": [
+          {
+            "bearer": [
+              "catalog:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "biblio_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "_per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20
+            }
+          },
+          {
+            "name": "_order_by",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "One or more of item_id, biblio_id, external_id, callnumber, acquisition_date, timestamp, separated by commas. Put \"-\" before a name for descending order."
+          },
+          {
+            "name": "_match",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "exact",
+                "contains",
+                "starts_with",
+                "ends_with"
+              ],
+              "default": "exact"
+            },
+            "description": "How a name, title or e-mail filter compares. Codes and numbers are always exact."
+          },
+          {
+            "name": "item_id",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "external_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "home_library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "holding_library_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "item_type_id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "updated_since",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Changed at or after this instant. Deleted records are not reported."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of records.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "x-total-count": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Records in all pages."
+              },
+              "link": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Addresses of the first, prev, next and last page (RFC 8288)."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Item"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/patrons/{patron_id}/account": {
+      "get": {
+        "operationId": "get_patron_account",
+        "summary": "What a patron owes, with the open charges and credits",
+        "security": [
+          {
+            "bearer": [
+              "accounts:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "name": "patron_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The account.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Account"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "invalid_parameter / unknown_parameter / unsupported_query",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "not_found",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/password/validation": {
+      "post": {
+        "operationId": "validate_patron_password",
+        "summary": "Check a patron's password, to sign them in to another program",
+        "security": [
+          {
+            "bearer": [
+              "patrons:check_password"
+            ]
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": [
+                      "identifier",
+                      "password"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "identifier": {
+                        "type": "string",
+                        "description": "Card number, username or e-mail address."
+                      },
+                      "password": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "userid",
+                      "password"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "userid": {
+                        "type": "string",
+                        "description": "Username."
+                      },
+                      "password": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The password is right and the patron may sign in.",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswordValidation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "validation_failed / account_locked / password_expired / sign_in_refused / invalid_parameter",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "unauthorized",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "forbidden: the client lacks the scope",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "too_many_requests: see Retry-After",
+            "headers": {
+              "x-request-id": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Quote it when you ask us about this call."
+              },
+              "retry-after": {
+                "schema": {
+                  "type": "integer"
+                },
+                "description": "Seconds."
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
