@@ -11,7 +11,7 @@ from typing import Any
 import httpx
 import pytest
 
-import kohasolutions as sdk
+import myopac_sdk as sdk
 
 CASES: dict[str, Any] = json.loads(
     (Path(__file__).parents[2] / "spec" / "cases.json").read_text(encoding="utf-8")
@@ -69,7 +69,7 @@ def refusal(status: int, code: str, headers: dict[str, str] | None = None) -> ht
 @pytest.fixture(autouse=True)
 def waits(monkeypatch: pytest.MonkeyPatch) -> Iterator[list[float]]:
     slept: list[float] = []
-    monkeypatch.setattr("kohasolutions._transport.time.sleep", slept.append)
+    monkeypatch.setattr("myopac_sdk._transport.time.sleep", slept.append)
     yield slept
 
 
@@ -288,9 +288,9 @@ def test_set_up_mistakes_are_said_at_once(monkeypatch: pytest.MonkeyPatch) -> No
             sdk.Client(url, "a", "b")
     with pytest.raises(sdk.ConfigurationError):
         sdk.Client("https://library.example.org")
-    monkeypatch.setenv("KOHASOLUTIONS_BASE_URL", "https://library.example.org/api/v1/")
-    monkeypatch.setenv("KOHASOLUTIONS_CLIENT_ID", "a")
-    monkeypatch.setenv("KOHASOLUTIONS_CLIENT_SECRET", "b")
+    monkeypatch.setenv("MYOPAC_BASE_URL", "https://library.example.org/api/v1/")
+    monkeypatch.setenv("MYOPAC_CLIENT_ID", "a")
+    monkeypatch.setenv("MYOPAC_CLIENT_SECRET", "b")
     with sdk.Client() as client:
         assert repr(client) == "Client('https://library.example.org')"
 

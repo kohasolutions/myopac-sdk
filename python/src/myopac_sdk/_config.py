@@ -70,15 +70,14 @@ def read_settings(
     max_retry_wait: float,
     on_request: Callable[[RequestEvent], None] | None,
 ) -> Settings:
-    url = base_url or os.environ.get("KOHASOLUTIONS_BASE_URL")
-    key = client_id or os.environ.get("KOHASOLUTIONS_CLIENT_ID")
-    secret = client_secret or os.environ.get("KOHASOLUTIONS_CLIENT_SECRET")
+    url = base_url or os.environ.get("MYOPAC_BASE_URL")
+    key = client_id or os.environ.get("MYOPAC_CLIENT_ID")
+    secret = client_secret or os.environ.get("MYOPAC_CLIENT_SECRET")
     if not url:
-        raise ConfigurationError("Give base_url, or set KOHASOLUTIONS_BASE_URL.")
+        raise ConfigurationError("Give base_url, or set MYOPAC_BASE_URL.")
     if not key or not secret:
         raise ConfigurationError(
-            "Give client_id and client_secret, or set KOHASOLUTIONS_CLIENT_ID and "
-            "KOHASOLUTIONS_CLIENT_SECRET."
+            "Give client_id and client_secret, or set MYOPAC_CLIENT_ID and MYOPAC_CLIENT_SECRET."
         )
     return Settings(
         base_url=read_base_url(url),
@@ -107,7 +106,7 @@ def read_base_url(raw: str) -> str:
 
 
 def base_headers() -> dict[str, str]:
-    return {"accept": "application/json", "user-agent": f"kohasolutions-python/{VERSION}"}
+    return {"accept": "application/json", "user-agent": f"myopac-sdk-python/{VERSION}"}
 
 
 def query_params(filters: Mapping[str, object]) -> dict[str, str]:

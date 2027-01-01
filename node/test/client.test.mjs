@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { afterEach, test } from 'node:test'
-import * as sdk from 'kohasolutions'
+import * as sdk from '@kohasolutions/myopac-sdk'
 import { fakeServer, page, refusal } from './helpers.mjs'
 
 const { Client } = sdk
@@ -21,7 +21,7 @@ test('gets one token for calls that start together, and sends it', async () => {
   assert.equal(a.surname, 'زینب')
   assert.equal(server.calls.length - server.api().length, 1)
   assert.match(server.api()[0].headers.authorization, /^Bearer mct_/)
-  assert.match(server.api()[0].headers['user-agent'], /^kohasolutions-node\//)
+  assert.match(server.api()[0].headers['user-agent'], /^myopac-sdk-node\//)
 })
 
 test('a refused token is renewed once; a wrong key is an AuthenticationError and does not loop', async () => {
@@ -170,7 +170,7 @@ test('webhooks: the shared cases, and a second secret during a change', () => {
 })
 
 test('require() works too', () => {
-  assert.equal(typeof createRequire(import.meta.url)('kohasolutions').Client, 'function')
+  assert.equal(typeof createRequire(import.meta.url)('@kohasolutions/myopac-sdk').Client, 'function')
 })
 
 test('ordinary Koha: the match is always said, so "12" never finds the patron with card 3123', async () => {

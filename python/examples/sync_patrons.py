@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta, timezone
 
-from kohasolutions import Client
+from myopac_sdk import Client
 
 # In your program, keep the time of the last run.
 # Go back a few minutes, so that nothing falls between two runs.

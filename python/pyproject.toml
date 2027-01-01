@@ -3,7 +3,7 @@ requires = ["hatchling>=1.26"]
 build-backend = "hatchling.build"
 
 [project]
-name = "kohasolutions"
+name = "myopac-sdk"
 description = "Official Python SDK for the Koha Cloud REST API: patrons, loans, holds, catalogue and webhooks."
 readme = "README.md"
 license = "MIT"
@@ -23,13 +23,13 @@ classifiers = [
 
 [project.urls]
 Documentation = "https://kohasolutions.com/developers"
-Source = "https://github.com/kohasolutions/koha-cloud-sdk"
+Source = "https://github.com/kohasolutions/myopac-sdk"
 
 [project.optional-dependencies]
 dev = ["mypy>=1.11", "pyright>=1.1.380", "pytest>=8", "ruff>=0.8"]
 
 [tool.hatch.version]
-path = "src/kohasolutions/_version.py"
+path = "src/myopac_sdk/_version.py"
 pattern = 'VERSION = "(?P<version>[^"]+)"'
 
 [tool.hatch.build.targets.sdist]
@@ -44,11 +44,11 @@ ignore = ["ANN401"]
 
 [tool.ruff.lint.per-file-ignores]
 # Written by scripts/sdk/generate.mjs; its texts come from the API description.
-"src/kohasolutions/_resources.py" = ["E501"]
+"src/myopac_sdk/_resources.py" = ["E501"]
 
 [tool.ruff.format]
 # Written by scripts/sdk/generate.mjs.
-exclude = ["src/kohasolutions/models.py", "src/kohasolutions/_resources.py"]
+exclude = ["src/myopac_sdk/models.py", "src/myopac_sdk/_resources.py"]
 
 [tool.mypy]
 strict = true

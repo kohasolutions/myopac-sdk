@@ -1,4 +1,4 @@
-# Koha Cloud SDKs
+# MyOPAC SDKs
 
 Official Python and Node.js SDKs for the REST API of [Koha Cloud](https://myopac.com), the hosted library
 management product of [Koha Solutions](https://kohasolutions.com).
@@ -8,8 +8,8 @@ app, an attendance system, a report.
 
 | Language | Install | Guide |
 |---|---|---|
-| Python 3.10 or later | `pip install kohasolutions` | [python/README.md](python/README.md) |
-| Node.js 20.3 or later | `npm install kohasolutions` | [node/README.md](node/README.md) |
+| Python 3.10 or later | `pip install myopac-sdk` | [python/README.md](python/README.md) |
+| Node.js 20.3 or later | `npm install @kohasolutions/myopac-sdk` | [node/README.md](node/README.md) |
 | Any other | Use the OpenAPI file | [spec/openapi.json](spec/openapi.json) |
 
 ## Getting a key

@@ -129,7 +129,7 @@ export interface Patron {
   expiry_date: string | null
   /** YYYY-MM-DD. */
   date_renewed?: string | null
-  /** True while the patron may not borrow. */
+  /** True while the patron may not borrow. A restriction that reaches its last day turns false by itself, without a new updated_on. */
   restricted: boolean
   /** YYYY-MM-DD. */
   debarred_date?: string | null
@@ -334,8 +334,8 @@ export interface Account {
   balance: number
   /** ISO 4217 code of the library's currency. Not every Koha gives this. */
   currency?: string | null
-  outstanding_debits: { total: number; lines: { account_line_id: number; date: string; description: string | null; debit_type: string | null; credit_type: string | null; amount: number; amount_outstanding: number; checkout_id: number | null; item_id: number | null; library_id: string | null; payment_type: string | null; credit_number: string | null; status: string | null }[] }
-  outstanding_credits: { total: number; lines: { account_line_id: number; date: string; description: string | null; debit_type: string | null; credit_type: string | null; amount: number; amount_outstanding: number; checkout_id: number | null; item_id: number | null; library_id: string | null; payment_type: string | null; credit_number: string | null; status: string | null }[] }
+  outstanding_debits: { total: number; lines: { account_line_id: number; date: string; description: string | null; debit_type: string | null; credit_type: string | null; amount: number; amount_outstanding: number; checkout_id: number | null; item_id: number | null; library_id: string | null; payment_type: string | null; credit_number: string | null; status: string | null }[]; has_more?: boolean }
+  outstanding_credits: { total: number; lines: { account_line_id: number; date: string; description: string | null; debit_type: string | null; credit_type: string | null; amount: number; amount_outstanding: number; checkout_id: number | null; item_id: number | null; library_id: string | null; payment_type: string | null; credit_number: string | null; status: string | null }[]; has_more?: boolean }
 }
 
 export interface AccountLine {

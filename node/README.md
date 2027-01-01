@@ -1,10 +1,10 @@
-# Koha Cloud SDK for Node.js
+# MyOPAC SDK for Node.js
 
 The official Node.js SDK for the [Koha Cloud](https://myopac.com) REST API. Node.js 20.3 or later, with
 TypeScript types, `import` and `require`, and no dependencies.
 
 ```bash
-npm install kohasolutions
+npm install @kohasolutions/myopac-sdk
 ```
 
 ## Start
@@ -12,13 +12,13 @@ npm install kohasolutions
 A library administrator makes a key under **Administration → API clients**. Put it in the environment:
 
 ```bash
-export KOHASOLUTIONS_BASE_URL=https://library.example.org
-export KOHASOLUTIONS_CLIENT_ID=...
-export KOHASOLUTIONS_CLIENT_SECRET=...
+export MYOPAC_BASE_URL=https://library.example.org
+export MYOPAC_CLIENT_ID=...
+export MYOPAC_CLIENT_SECRET=...
 ```
 
 ```js
-import { Client } from 'kohasolutions'
+import { Client } from '@kohasolutions/myopac-sdk'
 
 const library = new Client()
 
@@ -58,7 +58,7 @@ Dates arrive as text: `2026-12-27` for a day, `2026-12-27T10:00:00.000Z` for a m
 ## Signing patrons in
 
 ```js
-import { SignInRefusedError } from 'kohasolutions'
+import { SignInRefusedError } from '@kohasolutions/myopac-sdk'
 
 try {
   const person = await library.patrons.checkPassword('LIB-0042', password)
@@ -75,7 +75,7 @@ does not ask for. Decide whether a password alone is enough for your program.
 ## Webhooks
 
 ```js
-import { verifyWebhook } from 'kohasolutions'
+import { verifyWebhook } from '@kohasolutions/myopac-sdk'
 
 const event = verifyWebhook({ body: rawBody, signature: req.headers['x-myopac-signature'], secret })
 ```

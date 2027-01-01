@@ -1,9 +1,9 @@
-// Receives webhooks from the library's system. Run: KOHASOLUTIONS_WEBHOOK_SECRET=… node webhook-server.mjs
+// Receives webhooks from the library's system. Run: MYOPAC_WEBHOOK_SECRET=… node webhook-server.mjs
 import { createServer } from 'node:http'
-import { verifyWebhook, WebhookVerificationError } from 'kohasolutions'
+import { verifyWebhook, WebhookVerificationError } from '@kohasolutions/myopac-sdk'
 
-const secret = process.env.KOHASOLUTIONS_WEBHOOK_SECRET
-if (!secret) throw new Error('Set KOHASOLUTIONS_WEBHOOK_SECRET.')
+const secret = process.env.MYOPAC_WEBHOOK_SECRET
+if (!secret) throw new Error('Set MYOPAC_WEBHOOK_SECRET.')
 
 createServer(async (req, res) => {
   const chunks = []

@@ -12,11 +12,11 @@ export interface RequestEvent {
 }
 
 export interface ClientOptions {
-  /** The address of the library's system, such as `https://library.example.org`. Or set KOHASOLUTIONS_BASE_URL. */
+  /** The address of the library's system, such as `https://library.example.org`. Or set MYOPAC_BASE_URL. */
   baseUrl?: string
-  /** Or set KOHASOLUTIONS_CLIENT_ID. */
+  /** Or set MYOPAC_CLIENT_ID. */
   clientId?: string
-  /** Or set KOHASOLUTIONS_CLIENT_SECRET. */
+  /** Or set MYOPAC_CLIENT_SECRET. */
   clientSecret?: string
   /** Milliseconds to wait for one answer. Default 30 000. */
   timeoutMs?: number
@@ -52,7 +52,7 @@ function env(name: string): string | undefined {
 }
 
 function readBaseUrl(raw: string | undefined): string {
-  if (!raw) throw new ConfigurationError('Give baseUrl, or set KOHASOLUTIONS_BASE_URL.')
+  if (!raw) throw new ConfigurationError('Give baseUrl, or set MYOPAC_BASE_URL.')
   let url: URL
   try {
     url = new URL(raw)
@@ -83,10 +83,10 @@ export class Transport {
     if ('window' in globalThis && 'document' in globalThis) {
       throw new ConfigurationError('This package is for a server. In a browser every visitor could read the secret, and with it the library\'s records.')
     }
-    this.baseUrl = readBaseUrl(options.baseUrl ?? env('KOHASOLUTIONS_BASE_URL'))
-    const id = options.clientId ?? env('KOHASOLUTIONS_CLIENT_ID')
-    const secret = options.clientSecret ?? env('KOHASOLUTIONS_CLIENT_SECRET')
-    if (!id || !secret) throw new ConfigurationError('Give clientId and clientSecret, or set KOHASOLUTIONS_CLIENT_ID and KOHASOLUTIONS_CLIENT_SECRET.')
+    this.baseUrl = readBaseUrl(options.baseUrl ?? env('MYOPAC_BASE_URL'))
+    const id = options.clientId ?? env('MYOPAC_CLIENT_ID')
+    const secret = options.clientSecret ?? env('MYOPAC_CLIENT_SECRET')
+    if (!id || !secret) throw new ConfigurationError('Give clientId and clientSecret, or set MYOPAC_CLIENT_ID and MYOPAC_CLIENT_SECRET.')
     this.#clientId = id
     this.#clientSecret = secret
     this.#timeoutMs = options.timeoutMs ?? 30_000
@@ -138,7 +138,7 @@ export class Transport {
 
   async #send(call: Call, headers: Record<string, string>, retries: number, form?: string): Promise<Answer> {
     const url = `${this.baseUrl}/api/v1/${call.path}${queryString(call.query)}`
-    const all: Record<string, string> = { accept: 'application/json', 'user-agent': `kohasolutions-node/${VERSION}`, ...headers }
+    const all: Record<string, string> = { accept: 'application/json', 'user-agent': `myopac-sdk-node/${VERSION}`, ...headers }
     if (call.json !== undefined) all['content-type'] = 'application/json'
     const body = form ?? (call.json === undefined ? null : JSON.stringify(call.json))
     for (let attempt = 0; ; attempt++) {

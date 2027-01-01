@@ -1,10 +1,10 @@
-# Koha Cloud SDK for Python
+# MyOPAC SDK for Python
 
 The official Python SDK for the [Koha Cloud](https://myopac.com) REST API. Python 3.10 or later, fully typed, with
 a plain client and an async one.
 
 ```bash
-pip install kohasolutions
+pip install myopac-sdk
 ```
 
 ## Start
@@ -12,13 +12,13 @@ pip install kohasolutions
 A library administrator makes a key under **Administration → API clients**. Put it in the environment:
 
 ```bash
-export KOHASOLUTIONS_BASE_URL=https://library.example.org
-export KOHASOLUTIONS_CLIENT_ID=...
-export KOHASOLUTIONS_CLIENT_SECRET=...
+export MYOPAC_BASE_URL=https://library.example.org
+export MYOPAC_CLIENT_ID=...
+export MYOPAC_CLIENT_SECRET=...
 ```
 
 ```python
-from kohasolutions import Client
+from myopac_sdk import Client
 
 library = Client()
 
@@ -51,7 +51,7 @@ patrons, bibliographic records and items. Deleted records are not in the list.
 ## Signing patrons in
 
 ```python
-from kohasolutions import SignInRefusedError
+from myopac_sdk import SignInRefusedError
 
 try:
     person = library.patrons.check_password("LIB-0042", password)
@@ -67,7 +67,7 @@ does not ask for. Decide whether a password alone is enough for your program.
 ## Async
 
 ```python
-from kohasolutions import AsyncClient
+from myopac_sdk import AsyncClient
 
 async with AsyncClient() as library:
     async for hold in library.holds.list(status="waiting"):
@@ -77,7 +77,7 @@ async with AsyncClient() as library:
 ## Webhooks
 
 ```python
-from kohasolutions import WebhookVerificationError, verify_webhook
+from myopac_sdk import WebhookVerificationError, verify_webhook
 
 try:
     event = verify_webhook(request_body_bytes, headers.get("X-MyOPAC-Signature"), secret)

@@ -3,7 +3,7 @@
 Bug reports and small fixes are welcome. Please open an issue before a larger change.
 
 Do not edit these by hand; they are generated from `spec/openapi.json`:
-`python/src/kohasolutions/models.py`, `python/src/kohasolutions/_resources.py`, `node/src/resources.ts`.
+`python/src/myopac_sdk/models.py`, `python/src/myopac_sdk/_resources.py`, `node/src/resources.ts`.
 
 ```bash
 cd python && pip install -e '.[dev]' && ruff check . && ruff format --check . && mypy && pyright && pytest

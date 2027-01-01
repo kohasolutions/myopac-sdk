@@ -30,7 +30,7 @@ jobs:
           fail() { echo "::error::$1"; exit 1; }
           [ "$PRIVATE" = "false" ] || fail "The repository is private. Make it public before publishing."
           [ "$GITHUB_REF" = "refs/heads/main" ] || fail "Publish from main only."
-          grep -qxF "VERSION = \"$VERSION\"" python/src/kohasolutions/_version.py || fail "The Python version is not $VERSION."
+          grep -qxF "VERSION = \"$VERSION\"" python/src/myopac_sdk/_version.py || fail "The Python version is not $VERSION."
           grep -qxF "export const VERSION = '$VERSION'" node/src/version.ts || fail "The Node.js version is not $VERSION."
           [ "$(jq -r .version node/package.json)" = "$VERSION" ] || fail "node/package.json is not $VERSION."
           for f in CHANGELOG.md python/CHANGELOG.md node/CHANGELOG.md; do
@@ -58,7 +58,7 @@ jobs:
   publish-python:
     needs: build-python
     runs-on: ubuntu-latest
-    environment: { name: pypi, url: 'https://pypi.org/project/kohasolutions/' }
+    environment: { name: pypi, url: 'https://pypi.org/project/myopac-sdk/' }
     permissions:
       id-token: write
     steps:
@@ -70,7 +70,7 @@ jobs:
     needs: check
     if: inputs.package == 'node'
     runs-on: ubuntu-latest
-    environment: { name: npm, url: 'https://www.npmjs.com/package/kohasolutions' }
+    environment: { name: npm, url: 'https://www.npmjs.com/package/@kohasolutions/myopac-sdk' }
     permissions:
       contents: read
       id-token: write

@@ -22,8 +22,8 @@ class Client:
     http_client: your own httpx client, for a proxy or a test. You close it yourself.
     on_request: called after each attempt, for your log.
 
-    The first three can come from KOHASOLUTIONS_BASE_URL, KOHASOLUTIONS_CLIENT_ID and
-    KOHASOLUTIONS_CLIENT_SECRET.
+    The first three can come from MYOPAC_BASE_URL, MYOPAC_CLIENT_ID and
+    MYOPAC_CLIENT_SECRET.
     """
 
     def __init__(
@@ -84,8 +84,8 @@ class AsyncClient:
     http_client: your own httpx client, for a proxy or a test. You close it yourself.
     on_request: called after each attempt, for your log.
 
-    The first three can come from KOHASOLUTIONS_BASE_URL, KOHASOLUTIONS_CLIENT_ID and
-    KOHASOLUTIONS_CLIENT_SECRET.
+    The first three can come from MYOPAC_BASE_URL, MYOPAC_CLIENT_ID and
+    MYOPAC_CLIENT_SECRET.
     """
 
     def __init__(

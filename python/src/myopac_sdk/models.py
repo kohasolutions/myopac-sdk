@@ -36,6 +36,8 @@ class AccountSide(Model):
 
     total: float
     lines: list[AccountLine]
+    #: True when there are more open lines than the ones listed. Not every Koha gives this.
+    has_more: bool | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -150,7 +152,8 @@ class Patron(Model):
     category_id: str | None
     #: Last day the membership is valid; null is no end date.
     expiry_date: date | None
-    #: True while the patron may not borrow.
+    #: True while the patron may not borrow. A restriction that reaches its last day turns false
+    #: by itself, without a new updated_on.
     restricted: bool
     updated_on: datetime
     #: The borrowernumber of the Koha this patron was moved from. Not every Koha gives this.
